@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Denim Yard - Custom Full-Width WooCommerce Cart Styles
+   ========================================================================== */
+.dy-cart-layout-grid {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 2.5rem;
+    align-items: start;
+}
+@media (max-width: 991px) {
+    .dy-cart-layout-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.dy-cart-table-wrap table.shop_table {
+    width: 100%;
+    border: none !important;
+    border-collapse: collapse;
+}
+.dy-cart-table-wrap thead th {
+    background: var(--dy-surface);
+    padding: 0.9rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: capitalize;
+    letter-spacing: 0.08em;
+    border-bottom: 2px solid var(--dy-indigo);
+}
+.dy-cart-table-wrap tbody td {
+    padding: 1.25rem 1rem;
+    border-bottom: 1px solid var(--dy-border);
+    vertical-align: middle;
+}
+.dy-cart-thumb img {
+    width: 76px;
+    height: 98px;
+    object-fit: cover;
+}
+.dy-cart-item-title {
+    font-weight: 700;
+    color: var(--dy-text);
+    text-decoration: none;
+    text-transform: capitalize;
+    font-size: 0.88rem;
+}
+.dy-cart-summary-card {
+    background: var(--dy-surface);
+    padding: 2rem;
+    position: sticky;
+    top: 96px;
+    border-top: 3px solid var(--dy-indigo);
+}
+.dy-cart-summary-card h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+}
+.dy-cart-summary-card .wc-proceed-to-checkout a.checkout-button {
+    width: 100%;
+    display: block;
+    text-align: center;
+}

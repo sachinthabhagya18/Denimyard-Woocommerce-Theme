@@ -1,0 +1,262 @@
+/* ==========================================================================
+   Denim Yard - Full-Width Creative Homepage Styles
+   Uses Global Variables (--dy-font, --dy-case, --dy-indigo, --dy-accent) from main.css
+   ========================================================================== */
+
+/* 1. Interactive Product Showcase Tabs */
+.dy-product-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+.dy-tab-btn {
+    background: var(--dy-surface);
+    color: var(--dy-text);
+    border: 1px solid var(--dy-border);
+    padding: 0.65rem 1.35rem;
+    font-family: var(--dy-font);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: var(--dy-case);
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+.dy-tab-btn.is-active,
+.dy-tab-btn:hover {
+    background: var(--dy-indigo);
+    color: #ffffff;
+    border-color: var(--dy-indigo);
+}
+.dy-tab-pane {
+    display: none;
+}
+.dy-tab-pane.is-active {
+    display: block;
+}
+
+/* 2. Fit Showcase Tiles */
+.dy-fit-tile {
+    position: relative;
+    display: block;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: var(--dy-indigo-dark);
+    text-decoration: none;
+}
+.dy-fit-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    opacity: 0.86;
+    transition: transform 0.5s ease, opacity 0.3s ease;
+}
+.dy-fit-tile:hover img {
+    transform: scale(1.05);
+    opacity: 0.68;
+}
+.dy-fit-tile-content {
+    position: absolute;
+    inset: 0;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(to top, rgba(8,17,32,0.92) 0%, rgba(8,17,32,0.2) 55%, transparent 100%);
+    color: #ffffff;
+}
+.dy-fit-badge {
+    align-self: flex-start;
+    background: var(--dy-accent);
+    color: var(--dy-accent-text);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: var(--dy-case);
+    padding: 0.28rem 0.65rem;
+}
+.dy-fit-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    color: #ffffff;
+}
+.dy-fit-desc {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 0.65rem;
+}
+.dy-fit-cta {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: var(--dy-case);
+    color: #ffffff;
+}
+.dy-link-arrow {
+    color: var(--dy-indigo);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: var(--dy-case);
+    text-decoration: none;
+}
+
+/* 3. Trendsetter Spotlight (Asymmetric Lookbook + 3 Products) */
+.dy-spotlight-banner {
+    position: relative;
+    min-height: 460px;
+    background-size: cover;
+    background-position: center top;
+}
+.dy-spotlight-overlay {
+    position: absolute;
+    inset: 0;
+    padding: 2.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(to top, rgba(8,17,32,0.94) 0%, rgba(8,17,32,0.35) 65%, rgba(8,17,32,0.2) 100%);
+}
+.dy-spotlight-products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+@media (max-width: 767px) {
+    .dy-spotlight-products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 4. 3-Point Denim Anatomy Banner */
+.dy-anatomy-wrapper {
+    background-color: var(--dy-indigo);
+    /* border-left: 4px solid var(--dy-accent); */
+}
+.dy-anatomy-card {
+    background: rgba(255,255,255,0.06);
+    padding: 1.5rem;
+    height: 100%;
+    border-top: 2px solid var(--dy-accent);
+}
+.anatomy-num {
+    display: block;
+    font-family: var(--dy-font);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--dy-accent);
+    margin-bottom: 0.5rem;
+}
+.dy-anatomy-card h5 {
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: var(--dy-case);
+    margin-bottom: 0.5rem;
+}
+.dy-anatomy-card p {
+    color: rgba(255,255,255,0.75);
+    font-size: 0.82rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* 5. Verified Buyer Review Cards */
+.dy-review-card {
+    background: #ffffff;
+    border: 1px solid var(--dy-border);
+    padding: 1.75rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.dy-stars {
+    color: var(--dy-indigo);
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+}
+.dy-review-quote {
+    font-size: 0.86rem;
+    color: var(--dy-text);
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+}
+.dy-reviewer-meta {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--dy-border);
+    padding-top: 0.75rem;
+}
+.dy-reviewer-meta strong {
+    font-size: 0.84rem;
+    text-transform: var(--dy-case);
+    letter-spacing: 0.02em;
+}
+
+/* 6. Social Lookbook 6-Col Strip */
+.dy-insta-tile {
+    position: relative;
+    display: block;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: var(--dy-surface);
+}
+.dy-insta-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform 0.4s ease;
+}
+.dy-insta-tile:hover img {
+    transform: scale(1.06);
+}
+.dy-insta-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 30, 54, 0.72);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: var(--dy-case);
+}
+.dy-insta-tile:hover .dy-insta-overlay {
+    opacity: 1;
+}
+
+
+/* ==========================================================================
+   Front Page Section Overflow Guard & Mobile Hero Typography
+   ========================================================================== */
+.front-page-main,
+.front-page-main section {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+}
+
+@media (max-width: 767px) {
+    .dy-hero-item {
+        height: 64vh !important;
+        min-height: 420px !important;
+    }
+    .dy-hero-item h1,
+    .dy-hero-item h2 {
+        font-size: 2.1rem !important;
+        line-height: 1.12 !important;
+    }
+    .dy-hero-item .btn {
+        padding: 0.7rem 1.15rem !important;
+        font-size: 0.8rem !important;
+    }
+}

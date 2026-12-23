@@ -1,0 +1,9 @@
+{
+  "name": "denimyard/denim-yard-theme",
+  "description": "Full-Width Custom Bootstrap 5 WooCommerce Theme for Denim Yard Sri Lanka",
+  "type": "wordpress-theme",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": ">=8.0"
+  }
+}

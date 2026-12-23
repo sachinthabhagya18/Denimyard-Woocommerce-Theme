@@ -1,0 +1,186 @@
+/* ==========================================================================
+   Denimyard - Full-Width Light Editorial Footer Styles
+   Uses Global Variables (--dy-font, --dy-case, --dy-indigo, --dy-accent) from main.css
+   ========================================================================== */
+.site-footer {
+    background-color: #eef5fa;
+    color: var(--dy-indigo);
+    margin-top: 4rem;
+    border-top: 3px solid var(--dy-accent);
+    font-family: var(--dy-font);
+}
+
+/* 1. Top Newsletter Strip (Light Blue #9cc2db Accent Band) */
+.footer-newsletter-wrapper {
+    background-color: var(--dy-accent);
+    padding: 3rem 0;
+}
+.newsletter-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+.newsletter-tag {
+    display: inline-block;
+    background-color: var(--dy-indigo);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: var(--dy-case);
+    padding: 0.25rem 0.65rem;
+    margin-bottom: 0.5rem;
+}
+.newsletter-title {
+    font-size: 1.65rem;
+    font-weight: 700;
+    text-transform: var(--dy-case);
+    margin-bottom: 0.3rem;
+    color: var(--dy-indigo);
+}
+.newsletter-subtitle {
+    color: rgba(15, 30, 54, 0.82);
+    font-size: 0.9rem;
+}
+.dy-newsletter-form {
+    flex: 1;
+    max-width: 480px;
+}
+.newsletter-input-group {
+    display: flex;
+    box-shadow: 0 4px 14px rgba(15, 30, 54, 0.08);
+}
+.dy-newsletter-input {
+    flex: 1;
+    border: none;
+    padding: 0.95rem 1.15rem;
+    font-size: 0.88rem;
+    background: #ffffff;
+    color: var(--dy-text);
+    outline: none;
+}
+.dy-newsletter-submit {
+    background: var(--dy-indigo);
+    color: #ffffff;
+    border: none;
+    padding: 0 1.7rem;
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: var(--dy-case);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.dy-newsletter-submit:hover {
+    background: var(--dy-indigo-dark);
+}
+
+/* 2. Main 4-Column Light Footer Grid */
+.footer-main-grid-wrapper {
+    padding: 4rem 0;
+    background-color: #eef5fa;
+}
+.dy-footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1.1fr;
+    gap: 2.5rem;
+}
+@media (max-width: 991px) {
+    .dy-footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+@media (max-width: 575px) {
+    .dy-footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.brand-tagline {
+    color: #334155;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+}
+.brand-contact-info {
+    background: #ffffff;
+    padding: 1rem 1.25rem;
+    /* border-left: 3px solid var(--dy-indigo); */
+}
+.contact-line {
+    font-size: 0.83rem;
+    margin-bottom: 0.4rem;
+    color: #334155;
+}
+.contact-line:last-child {
+    margin-bottom: 0;
+}
+.contact-label {
+    font-weight: 700;
+    color: var(--dy-indigo);
+    margin-right: 0.35rem;
+}
+.contact-val {
+    color: #334155;
+    text-decoration: none;
+}
+.contact-val:hover {
+    color: var(--dy-indigo);
+    text-decoration: underline;
+}
+
+.column-title {
+    font-size: 0.94rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: var(--dy-case);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--dy-accent);
+    display: inline-block;
+    color: var(--dy-indigo);
+}
+.dy-footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+.dy-footer-links a {
+    color: #334155;
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 500;
+    transition: color 0.15s ease, padding-left 0.15s ease;
+}
+.dy-footer-links a:hover {
+    color: var(--dy-indigo);
+    padding-left: 4px;
+}
+
+/* 3. Bottom Bar */
+.footer-bottom-bar {
+    background-color: #dceaf4;
+    padding: 1.35rem 0;
+    border-top: 1px solid rgba(15, 30, 54, 0.1);
+    font-size: 0.82rem;
+    color: var(--dy-indigo);
+}
+.dy-bottom-flex {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+.footer-location-tag {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--dy-indigo);
+}

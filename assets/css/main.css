@@ -1,0 +1,358 @@
+/* ==========================================================================
+   Denim Yard - Global Master Styles (Colors, Open Sans Font, Capitalize & Zero Radius)
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    /* 1. Global Typography & Case */
+    --dy-font: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --dy-case: capitalize;
+
+    /* 2. Global Brand Palette (Dark Blue + Light Blue) */
+    --dy-indigo: #0f1e36;
+    --dy-indigo-dark: #081120;
+    --dy-accent: #9cc2db;         /* Light Blue Accent */
+    --dy-accent-text: #0f1e36;    /* Dark Blue text on Light Blue buttons/badges */
+    --dy-red: var(--dy-accent);   /* Alias so all existing var(--dy-red) use Light Blue */
+
+    /* 3. Surfaces & Neutrals */
+    --dy-surface: #f5f6f8;
+    --dy-border: #e5e7eb;
+    --dy-text: #111827;
+    --dy-muted: #6b7280;
+
+    /* 4. Zero Border-Radius Overrides */
+    --bs-border-radius: 0 !important;
+    --bs-border-radius-sm: 0 !important;
+    --bs-border-radius-lg: 0 !important;
+    --bs-border-radius-xl: 0 !important;
+    --bs-border-radius-xxl: 0 !important;
+    --bs-border-radius-pill: 0 !important;
+}
+
+body {
+    font-family: var(--dy-font);
+    color: var(--dy-text);
+    background-color: #ffffff;
+    margin: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6,
+.dy-section-title,
+.shop-page-title {
+    font-family: var(--dy-font);
+    text-transform: var(--dy-case);
+    letter-spacing: 0.02em;
+}
+
+/* Brand Logo Typography */
+.dy-logo-text {
+    font-family: var(--dy-font);
+    font-weight: 700;
+    font-style: italic;
+    font-size: 1.85rem;
+    letter-spacing: 0.03em;
+    color: var(--dy-indigo);
+    text-transform: var(--dy-case);
+    line-height: 1;
+}
+.dy-logo-y {
+    color: var(--dy-accent);
+}
+
+/* Global Buttons (Controlled by --dy-indigo, --dy-accent & --dy-case) */
+.btn-dy-primary,
+.woocommerce button.button.alt,
+.woocommerce a.button.alt,
+.woocommerce #respond input#submit.alt {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: var(--dy-indigo) !important;
+    color: #ffffff !important;
+    border: none !important;
+    padding: 0.88rem 1.8rem !important;
+    font-family: var(--dy-font) !important;
+    font-size: 0.84rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: var(--dy-case) !important;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.btn-dy-primary:hover,
+.woocommerce button.button.alt:hover,
+.woocommerce a.button.alt:hover {
+    background-color: var(--dy-accent) !important;
+    color: var(--dy-accent-text) !important;
+}
+
+.btn-dy-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    color: var(--dy-indigo);
+    border: 1.5px solid var(--dy-indigo);
+    padding: 0.82rem 1.75rem;
+    font-family: var(--dy-font);
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: var(--dy-case);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+.btn-dy-outline:hover {
+    background-color: var(--dy-indigo);
+    color: #ffffff;
+}
+
+.btn-dy-light {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background-color: #ffffff;
+    color: var(--dy-indigo);
+    padding: 0.95rem 2rem;
+    font-family: var(--dy-font);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: var(--dy-case);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+.btn-dy-light:hover {
+    background-color: var(--dy-accent);
+    color: var(--dy-accent-text);
+}
+
+.btn-dy-ghost-white {
+    display: inline-flex;
+    align-items: center;
+    background-color: transparent;
+    color: #ffffff;
+    border: 1.5px solid rgba(255,255,255,0.7);
+    padding: 0.95rem 2rem;
+    font-family: var(--dy-font);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: var(--dy-case);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+.btn-dy-ghost-white:hover {
+    background-color: #ffffff;
+    color: var(--dy-indigo);
+}
+
+.btn-dy-red {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--dy-accent);
+    color: var(--dy-accent-text);
+    padding: 0.9rem 2rem;
+    font-family: var(--dy-font);
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: var(--dy-case);
+    text-decoration: none;
+    border: none;
+    transition: all 0.2s ease;
+}
+.btn-dy-red:hover {
+    background-color: #ffffff;
+    color: var(--dy-indigo);
+}
+
+.dy-section-eyebrow {
+    display: block;
+    font-family: var(--dy-font);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: var(--dy-case);
+    color: var(--dy-indigo);
+    margin-bottom: 0.25rem;
+}
+.dy-section-title {
+    font-family: var(--dy-font);
+    font-size: clamp(1.6rem, 2.5vw, 2.25rem);
+    font-weight: 700;
+    color: var(--dy-indigo);
+    text-transform: var(--dy-case);
+}
+
+
+/* ==========================================================================
+   Denimyard - Policy, FAQ & Standard Page Header + Editorial Layout
+   Uses Global Variables (--dy-font, --dy-case, --dy-indigo, --dy-accent)
+   ========================================================================== */
+.dy-page-banner {
+    background-color: var(--dy-indigo);
+    color: #ffffff;
+    padding: 3rem 0;
+    border-bottom: 3px solid var(--dy-accent);
+}
+.dy-page-eyebrow {
+    display: inline-block;
+    background-color: var(--dy-accent);
+    color: var(--dy-accent-text);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: var(--dy-case);
+    padding: 0.25rem 0.75rem;
+    margin-bottom: 0.65rem;
+}
+.dy-page-title {
+    font-family: var(--dy-font);
+    font-size: clamp(1.85rem, 3vw, 2.6rem);
+    font-weight: 700;
+    text-transform: var(--dy-case);
+    color: #ffffff;
+    margin: 0;
+}
+.dy-page-breadcrumb {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.72);
+    margin-top: 0.5rem;
+}
+.dy-page-breadcrumb a {
+    color: var(--dy-accent);
+    text-decoration: none;
+}
+
+.dy-policy-sidebar {
+    background-color: var(--dy-surface);
+    padding: 1.5rem;
+    position: sticky;
+    top: 96px;
+}
+.dy-policy-nav-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: var(--dy-case);
+    color: var(--dy-indigo);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--dy-accent);
+}
+.dy-policy-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+.dy-policy-nav a {
+    color: var(--dy-text);
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 500;
+    display: block;
+    padding: 0.25rem 0;
+    transition: color 0.15s ease, padding-left 0.15s ease;
+}
+.dy-policy-nav a:hover {
+    color: var(--dy-indigo);
+    padding-left: 5px;
+    font-weight: 600;
+}
+
+.dy-policy-card {
+    background: #ffffff;
+    border: 1px solid var(--dy-border);
+    padding: 2.25rem;
+}
+.dy-policy-section {
+    padding-bottom: 1.75rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid var(--dy-border);
+}
+.dy-policy-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+.dy-policy-section h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--dy-indigo);
+    margin-bottom: 0.75rem;
+}
+.dy-policy-section p,
+.dy-policy-section li {
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: #374151;
+}
+.dy-policy-contact-box {
+    background-color: var(--dy-surface);
+    padding: 1.25rem 1.5rem;
+}
+
+/* FAQ Accordion Styling */
+.dy-faq-accordion .accordion-item {
+    border: 1px solid var(--dy-border);
+    margin-bottom: 0.75rem;
+}
+.dy-faq-accordion .accordion-button {
+    font-family: var(--dy-font);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--dy-indigo);
+    background-color: var(--dy-surface);
+    padding: 1.15rem 1.25rem;
+}
+.dy-faq-accordion .accordion-button:not(.collapsed) {
+    background-color: var(--dy-indigo);
+    color: #ffffff;
+    box-shadow: none;
+}
+.dy-faq-accordion .accordion-button:not(.collapsed)::after {
+    filter: brightness(0) invert(1);
+}
+
+/* ==========================================================================
+   Contact Form 7 - Sharp Bootstrap 5 Match Styling
+   ========================================================================== */
+.dy-cf7-wrapper .wpcf7-form p {
+    margin-bottom: 0;
+}
+.dy-cf7-wrapper .wpcf7-form-control-wrap {
+    display: block;
+    width: 100%;
+}
+.dy-cf7-wrapper .wpcf7-not-valid-tip {
+    font-size: 0.76rem;
+    color: #b91c1c;
+    margin-top: 0.35rem;
+    font-weight: 600;
+}
+.dy-cf7-wrapper .wpcf7 form .wpcf7-response-output {
+    margin: 1.25rem 0 0 !important;
+    padding: 0.9rem 1.25rem !important;
+    border: none !important;
+    border-left: 4px solid var(--dy-accent) !important;
+    background-color: var(--dy-surface) !important;
+    color: var(--dy-indigo) !important;
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+.dy-cf7-wrapper .wpcf7-spinner {
+    margin: 0 0 0 0.75rem;
+}
+
+.shop-page-title {
+    display: none !important;
+}
+

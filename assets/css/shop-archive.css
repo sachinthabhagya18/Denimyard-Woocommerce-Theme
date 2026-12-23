@@ -1,0 +1,206 @@
+/* ==========================================================================
+   Denim Yard - Full-Width Shop & Category Archive Layout
+   Uses Global Variables (--dy-font, --dy-case, --dy-indigo, --dy-accent) from main.css
+   ========================================================================== */
+.shop-archive-main {
+    font-family: var(--dy-font);
+}
+.shop-archive-header-banner {
+    background-color: var(--dy-indigo);
+    color: #ffffff;
+    padding: 2.5rem 0;
+}
+.modern-breadcrumb {
+    font-size: 0.78rem;
+    text-transform: var(--dy-case);
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 0.4rem;
+}
+.modern-breadcrumb a {
+    color: var(--dy-accent);
+    text-decoration: none;
+}
+.crumb-sep {
+    margin: 0 0.5rem;
+}
+.shop-page-title {
+    font-family: var(--dy-font);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 700;
+    text-transform: var(--dy-case);
+    margin: 0;
+}
+
+/* Top Utility Bar */
+.shop-utility-bar {
+    background-color: var(--dy-surface);
+    border-bottom: 1px solid var(--dy-border);
+    padding: 0.85rem 0;
+}
+.utility-bar-flex {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.utility-left-group {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+.modern-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--dy-indigo);
+    color: #ffffff;
+    border: none;
+    padding: 0.55rem 1.15rem;
+    font-family: var(--dy-font);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: var(--dy-case);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.modern-filter-btn:hover {
+    background: var(--dy-accent);
+    color: var(--dy-accent-text);
+}
+.shop-result-count-wrap p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--dy-muted);
+}
+.modern-catalog-ordering-wrap select.orderby {
+    background-color: #ffffff;
+    border: 1px solid var(--dy-border);
+    padding: 0.5rem 1rem;
+    font-family: var(--dy-font);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--dy-text);
+}
+
+/* Main Full-Width Grid (Sidebar + Products) */
+.shop-main-content-section {
+    padding: 2.5rem 0 4rem;
+}
+.shop-layout-grid {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 2.5rem;
+    align-items: start;
+}
+@media (max-width: 991px) {
+    .shop-layout-grid {
+        grid-template-columns: 1fr;
+    }
+    .shop-desktop-sidebar {
+        display: none;
+    }
+}
+.sidebar-sticky-inner {
+    position: sticky;
+    top: 96px;
+}
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--dy-indigo);
+}
+.sidebar-title {
+    font-family: var(--dy-font);
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: var(--dy-case);
+    color: var(--dy-indigo);
+    margin: 0;
+}
+.sidebar-reset-link {
+    font-size: 0.78rem;
+    color: var(--dy-indigo);
+    text-transform: var(--dy-case);
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* Off-Canvas Filter Drawer */
+.filter-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(8,17,32,0.55);
+    z-index: 1060;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.25s ease;
+}
+.filter-drawer-backdrop.is-active {
+    opacity: 1;
+    visibility: visible;
+}
+.modern-filter-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 340px;
+    max-width: 88vw;
+    background: #ffffff;
+    z-index: 1070;
+    transform: translateX(-100%);
+    transition: transform 0.28s ease;
+    display: flex;
+    flex-direction: column;
+}
+.modern-filter-drawer.is-open {
+    transform: translateX(0);
+}
+
+/* No Products Found & Pagination */
+.no-products-found-card {
+    grid-column: 1 / -1;
+    background: var(--dy-surface);
+    padding: 4rem 2rem;
+    text-align: center;
+}
+.no-products-title {
+    font-family: var(--dy-font);
+    font-weight: 700;
+    text-transform: var(--dy-case);
+    color: var(--dy-indigo);
+}
+.modern-shop-pagination ul.page-numbers {
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem;
+    list-style: none;
+    padding: 0;
+    margin-top: 3rem;
+}
+.modern-shop-pagination ul.page-numbers li a,
+.modern-shop-pagination ul.page-numbers li span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 0.75rem;
+    background: var(--dy-surface);
+    color: var(--dy-text);
+    font-family: var(--dy-font);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: var(--dy-case);
+    text-decoration: none;
+}
+.modern-shop-pagination ul.page-numbers li span.current {
+    background: var(--dy-indigo);
+    color: #ffffff;
+}

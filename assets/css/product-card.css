@@ -1,0 +1,241 @@
+/* ==========================================================================
+   Denim Yard - Borderless Full-Width Product Card Styles (3:4 Portrait)
+   Font: Open Sans | Capitalize Text | Lighter Price Weight (400)
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap');
+
+.shop-products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem 1.25rem;
+}
+@media (max-width: 1199px) {
+    .shop-products-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+@media (max-width: 767px) {
+    .shop-products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem 0.75rem;
+    }
+}
+
+.modern-product-card-wrapper {
+    width: 100% !important;
+    margin: 0 !important;
+    float: none !important;
+}
+
+.modern-product-card {
+    border: none !important;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    font-family: 'Open Sans', sans-serif;
+}
+
+.product-media-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background-color: var(--dy-surface);
+    overflow: hidden;
+}
+
+.product-image-link,
+.image-inner {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    position: relative;
+}
+
+/* Force full-bleed cover inside 3:4 frame, overriding WooCommerce default styles */
+.woocommerce .product-media-wrap img,
+.woocommerce-page .product-media-wrap img,
+.product-media-wrap img.product-img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center top !important;
+    display: block !important;
+    margin: 0 !important;
+    transition: transform 0.45s ease, opacity 0.35s ease;
+}
+
+.secondary-img {
+    position: absolute !important;
+    inset: 0 !important;
+    opacity: 0;
+}
+.image-inner.has-hover-swap:hover .primary-img {
+    opacity: 0;
+}
+.image-inner.has-hover-swap:hover .secondary-img {
+    opacity: 1;
+    transform: scale(1.04);
+}
+.modern-product-card:hover .primary-img {
+    transform: scale(1.04);
+}
+
+/* Badges */
+.product-badges-wrap {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.product-badge {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: capitalize;
+}
+.sale-badge {
+    background-color: #9cc2db;
+    color: #0f1e36;
+}
+.out-of-stock {
+    background-color: var(--dy-surface) !important;
+    color: #ff0000 !important;
+}
+
+/* Floating Quick View */
+.product-quick-actions {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+}
+.action-icon-btn {
+    width: 36px;
+    height: 36px;
+    background: rgba(255,255,255,0.92);
+    color: #0f1e36;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+.action-icon-btn:hover {
+    background: #0f1e36;
+    color: #ffffff;
+}
+
+/* Bottom Slide-Up Quick Add Bar */
+.product-action-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+    transform: translateY(100%);
+    transition: transform 0.25s ease;
+}
+.modern-product-card:hover .product-action-bar {
+    transform: translateY(0);
+}
+.modern-quick-add-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.78rem 1rem;
+    background: rgba(15, 30, 54, 0.94);
+    color: #ffffff !important;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: capitalize;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.modern-quick-add-btn:hover {
+    background: #9cc2db;
+    color: #0f1e36 !important;
+}
+.sold-out-bar {
+    background: rgba(15, 30, 54, 0.85);
+    color: #ffffff;
+    text-align: center;
+    padding: 0.65rem;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: capitalize;
+}
+
+/* Info Below Image */
+.product-info-wrap {
+    padding-top: 0.85rem;
+}
+.product-cat-label,
+.product-cat-label a {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: capitalize;
+    color: var(--dy-muted);
+    text-decoration: none;
+}
+.product-card-title {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin: 0.25rem 0 0.35rem;
+    line-height: 1.4;
+    text-transform: capitalize;
+}
+.product-card-title a {
+    color: var(--dy-text);
+    text-decoration: none;
+}
+.product-card-title a:hover {
+    color: #9cc2db;
+    /* text-decoration: underline; */
+}
+
+/* Lighter Price Font Weight (400) */
+.product-price-row,
+.product-price-row .amount,
+.product-price-row bdi,
+.product-price-row .woocommerce-Price-amount {
+    font-family: 'Open Sans', sans-serif !important;
+    font-size: 0.9rem !important;
+    font-weight: 400 !important;
+    color: #374151 !important;
+}
+.product-price-row del,
+.product-price-row del .amount {
+    color: var(--dy-muted) !important;
+    font-weight: 400 !important;
+    margin-right: 0.4rem;
+}
+.product-price-row ins,
+.product-price-row ins .amount {
+    text-decoration: none;
+    color: #0f1e36 !important;
+    font-weight: 500 !important;
+}
+.product-bnpl-hint {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.73rem;
+    font-weight: 400;
+    color: var(--dy-muted);
+    margin-top: 0.2rem;
+}

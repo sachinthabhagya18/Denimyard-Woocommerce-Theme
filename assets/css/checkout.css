@@ -1,0 +1,56 @@
+/* ==========================================================================
+   Denim Yard - Custom Full-Width WooCommerce Checkout Styles
+   ========================================================================== */
+.dy-checkout-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 3rem;
+    align-items: start;
+}
+@media (max-width: 991px) {
+    .dy-checkout-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.dy-checkout-box {
+    background: #ffffff;
+    border: 1px solid var(--dy-border);
+    padding: 2rem;
+}
+.dy-checkout-box h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 2px solid var(--dy-indigo);
+}
+.woocommerce form .form-row input.input-text,
+.woocommerce form .form-row textarea,
+.woocommerce form .form-row select {
+    background-color: var(--dy-surface);
+    border: 1px solid transparent !important;
+    padding: 0.8rem 1rem;
+    font-size: 0.88rem;
+    width: 100%;
+}
+.woocommerce form .form-row input.input-text:focus,
+.woocommerce form .form-row textarea:focus {
+    background-color: #ffffff;
+    border-color: var(--dy-indigo) !important;
+    outline: none;
+}
+.dy-checkout-order-card {
+    background: var(--dy-surface);
+    padding: 2rem;
+    position: sticky;
+    top: 96px;
+    border-top: 3px solid var(--dy-red);
+}
+.dy-checkout-heading {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+}
+#place_order {
+    width: 100%;
+}
